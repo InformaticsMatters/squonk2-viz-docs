@@ -2,7 +2,11 @@
   "versions": [
     {
       "id": "latest",
-      "title": "latest (1.2.0)"
+      "title": "latest (1.2.1)"
+    },
+    {
+      "id": "1.2",
+      "title": "1.2"
     }
   ],
   "default": "latest"
