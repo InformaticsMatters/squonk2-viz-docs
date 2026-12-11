@@ -110,9 +110,17 @@ compound comes up; click another to change it) is the one the viewer shows, with
 <td>Inspect an atom</td>
 <td>Hover it</td>
 </tr>
+<tr>
+<td>Select a residue</td>
+<td><strong>Alt</strong>-click it (again to deselect). Plain click still centres the view</td>
+</tr>
+<tr>
+<td>Move the clipping slab</td>
+<td><strong>Shift</strong> + scroll</td>
+</tr>
 </tbody>
 </table>
-<p><img alt="The 3D viewer’s Appearance tab: a 3D viewer display preset picker and an interaction types preset picker, both set to Default." loading="lazy" decoding="async" width="520" height="252" src="/squonk2-viz-docs/latest/_astro/settings-viewer-appearance.BQjbcu_X_Z1z2v2B.webp"></p>
+<p><img alt="The 3D viewer’s Appearance tab: a 3D viewer display preset picker set to Default, Clipping and Depth cue range sliders at 0–100% and 50–100%, and an interaction types preset picker set to Default." loading="lazy" decoding="async" width="533" height="410" src="/squonk2-viz-docs/latest/_astro/settings-viewer-appearance.D8Yi_pD__Z2d94zP.webp"></p>
 <table>
 <thead>
 <tr>
@@ -123,11 +131,11 @@ compound comes up; click another to change it) is the one the viewer shows, with
 <tbody>
 <tr>
 <td>Appearance</td>
-<td>The <strong>3D viewer display</strong> preset and the <strong>Interaction types</strong> preset</td>
+<td>The <strong>3D viewer display</strong> preset, <strong>Clipping</strong> and <strong>Depth cue</strong>, and the <strong>Interaction types</strong> preset</td>
 </tr>
 <tr>
 <td>Layout</td>
-<td>Whether the Proteins panel is shown, and <strong>Show only highlighted residues</strong></td>
+<td>Whether the Proteins panel and the <strong>Sequence panel</strong> are shown, and <strong>Show only highlighted residues</strong></td>
 </tr>
 <tr>
 <td>Algorithm</td>
@@ -135,6 +143,160 @@ compound comes up; click another to change it) is the one the viewer shows, with
 </tr>
 </tbody>
 </table>
+<p><strong>Clipping and depth cue.</strong> Two sliders on the Appearance tab, each with two
+handles and each measured as a percentage of the scene’s depth from front to
+back. <strong>Clipping</strong> cuts away anything in front of its first handle or behind its
+second, so you can look into a binding site rather than at the surface of the
+protein around it. <strong>Depth cue</strong> fades the scene into the background with
+depth, starting at its first handle and complete at its second, so nearer atoms
+stand out; set both handles to 100 to turn it off. The view follows as you drag.
+Unlike the display preset these belong to the one view: they are saved with it,
+and changing them in one view changes no other. <strong>Shift + scroll</strong> in the view
+also moves the clipping slab, until the slider is next changed.</p>
+<p><strong>The sequence panel.</strong> Switch on <strong>Sequence panel</strong> (Layout tab) and a panel
+along the bottom of the viewer shows the one-letter sequence of every chain of
+the protein, DNA and RNA strands included (their headers say which, and count
+nucleotides, “nt”, rather than amino acids). A modified residue, such as a
+pseudouridine in a tRNA, is shown in its chain as the letter of the residue it
+was made from, and drawn as sticks beside the cartoon. A PDB file’s cartoon
+breaks at each modified nucleotide; the mmCIF file of the same entry draws it
+unbroken, so prefer mmCIF for modified RNA. With a cartoon or ribbon on, the
+bases of a DNA or RNA chain are drawn too, as rungs from the backbone. Each chain wraps to the width of the panel, in blocks of ten
+residues labelled with the number of their first residue. A <code>⋯</code> marks residues
+missing from the structure (hover it to see which), or a chain break where the
+numbering runs on across a gap, as in a receptor renumbered after a loop was
+removed. Where the file lists the residues it could not place (a disordered
+loop or end of the chain, as most structures from the PDB do), they are shown
+in place, faint and dotted, instead of the <code>⋯</code>: hover one to see its name.
+They have no atoms, so they cannot be selected. Drag the bar above
+the panel to give it more or less of the viewer’s height; the view remembers
+it.</p>
+<p>How each residue is drawn says what the 3D view is doing with it. The <strong>ⓘ</strong> at
+the right of the panel’s top line opens the same key:</p>
+<table>
+<thead>
+<tr>
+<th>In the panel</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blue, bold, underlined</strong></td>
+<td>Highlighted: wired in on <code>highlightResidues</code>, such as the residues a Ligand Interaction Map or Diagram found contacted</td>
+</tr>
+<tr>
+<td>Black</td>
+<td>Drawn in 3D but not highlighted. With <strong>Show only highlighted residues</strong> on, these are the residues drawn around the highlighted ones, which the cartoon needs to have something to draw</td>
+</tr>
+<tr>
+<td>Grey</td>
+<td>Not drawn in 3D: outside the region shown, or in a chain you have switched off</td>
+</tr>
+<tr>
+<td>Grey, bold, underlined</td>
+<td>Highlighted, but not drawn in 3D (in a hidden chain, say)</td>
+</tr>
+<tr>
+<td>Purple background</td>
+<td>Selected, in the panel or by Alt-clicking in 3D</td>
+</tr>
+<tr>
+<td>Faint, dotted underline</td>
+<td>In the file but not modelled: no atoms, so never drawn or selected</td>
+</tr>
+<tr>
+<td>Blue outline</td>
+<td>Under the pointer in the 3D view</td>
+</tr>
+<tr>
+<td><code>⋯</code></td>
+<td>Residues missing from the structure, or a chain break: hover for which</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Selecting residues.</strong> Click a residue in the sequence panel to select it,
+Shift-click to select everything between it and the last one, Ctrl-click
+(Cmd-click on a Mac) to add or remove one, or drag across a stretch. Ranges
+follow the sequence across line breaks. Click a chain’s header to select the
+whole chain. Selected residues are shown in purple in the panel and drawn as balls
+and sticks in the 3D view, even where <strong>Show only highlighted residues</strong> hides
+the rest. You can also Alt-click a residue in the 3D view to add or remove it;
+pointing at a residue in 3D outlines it in the panel. Double-click a residue in
+the panel to centre the view on it, and press Esc to clear the selection. (On
+some Linux desktops Alt-click moves windows; that setting is in your desktop’s
+window preferences.)</p>
+<p><strong>Choosing what is drawn.</strong> The sequence panel also decides which parts of the
+structure appear in the 3D view:</p>
+<ul>
+<li>Each chain’s header has a checkbox. Untick it to hide that chain’s protein
+residues; they go grey in the panel.</li>
+<li>Below the chains are the structure’s other groups: <strong>Ligands</strong>, <strong>Additives</strong>
+(solvents and buffers left over from crystallisation, such as DMSO, glycerol or
+sulfate), <strong>Ions</strong> and <strong>Water</strong>. Each kind has a checkbox for all of it, and
+each ligand, additive or ion has a chip of its own (for example <code>NDP ×2</code>) to
+show or hide it alone.</li>
+</ul>
+<p>To start with, the protein’s chains, its ligands and its ions are shown, and
+additives and water are hidden. Ligands, additives and ions are drawn in the
+<strong>Ligand style</strong> of the 3D viewer display preset, and water as small spheres.
+Interaction lines are only drawn to parts that are shown. Hiding a chain does not
+hide the ligands bound to it; switch those off with their own chip. In the
+designer, what you switch on and off is saved with the view.</p>
+<p><strong>Styling a chain or a group.</strong> Beside each chain’s checkbox, and after each
+ligand, additive or ion chip, is a small round swatch. Click it to draw that
+part differently from the rest of the structure:</p>
+<ul>
+<li><strong>Preset</strong> draws it in one of your
+<a href="../../../settings/#the-kinds-of-preset">3D viewer display presets</a>: a chain
+takes the preset’s protein style, cartoon, colour and highlighted-residue
+style, and a ligand, additive or ion takes its ligand style and colour. For
+example, NADPH as spacefill while the ligand stays ball and stick.</li>
+<li><strong>Colour</strong> picks one of eight colours. On a chain or a ligand it colours the
+carbon atoms only, so oxygens, nitrogens and the rest keep their usual
+colours; an ion takes the colour whole. A colour wins over the preset’s
+colouring.</li>
+<li><strong>Reset to default</strong> draws the part like the rest of the structure again.</li>
+</ul>
+<p>The swatch shows what the part is drawn in: an empty ring when it follows the
+rest of the structure, a coloured ring when it uses a preset, and a filled
+swatch in its colour. <strong>Reset styles</strong>, in the panel’s top line, puts every
+chain and group of the structure back to the rest of the structure’s look.
+Water cannot be styled. In the designer, styles are saved with the view, and
+the <strong>Preset</strong> list offers every 3D viewer display preset, <strong>Default</strong>
+included. A preset you later rename or delete shows as <em>(not found)</em> and the
+part is drawn like the rest of the structure until you choose another.</p>
+<p><strong>What wins.</strong> A part’s colour wins over its preset, its preset wins over the
+viewer’s 3D viewer display preset, and anything that preset leaves at
+<em>default</em> falls back to the viewer’s built-in look.</p>
+<p>Highlighted residues in a styled chain are drawn in that
+chain’s preset’s highlighted-residue style, and a chain’s colour tints their
+carbons too. The residue selection keeps its own look everywhere, so it always
+reads the same.</p>
+<p><strong>Dataset ligands.</strong> The last row lists the ligands loaded from your data, one
+chip each. Click a chip to hide that ligand in the 3D view, or use the row’s
+checkbox for all of them. This only changes what the viewer draws: the ligands
+stay in your filter and the other charts are not affected. Choose a <strong>Ligand
+label</strong> field on the viewer’s node to name the chips (otherwise they show the row
+number). Hidden ligands come back when the set of ligands changes, for example
+when your selection elsewhere changes.</p>
+<p><strong>Show only selected.</strong> Once residues are selected, a <strong>Show only selected</strong>
+checkbox appears next to the count. Tick it to draw just those residues of the
+protein (with the cartoon around them), the way <strong>Show only highlighted
+residues</strong> does for highlighted ones. It switches off when you clear the
+selection.</p>
+<p>The panel works from the keyboard too: click into it, or Tab to it, then use
+the arrow keys to move, Shift with an arrow to extend the selection, Space to
+select or deselect, Ctrl+A for the whole chain, Enter to centre the view and
+Esc to clear.</p>
+<p>On the Design tab the viewer node has a <strong>Selected residues</strong> output. Wire it
+to another viewer’s <strong>Highlight residues</strong> input to show the residues selected
+here on that viewer too.</p>
+<p>The sequence panel shows <strong>one protein at a time</strong>: the first one switched on
+in the Proteins panel. If several are switched on, a note at the top of the
+panel says which one it is showing; switch that one off to see the next. This
+is a limitation of the current version. Switching to a different protein
+clears the selection.</p>
 <p>The viewer loads at most <strong>Max ligands</strong> poses (200 unless you change it), because
 each one is a separate 3D object and a few thousand would make the page unusable.
 When your filter holds more, a note in the corner says how many are shown, and a
@@ -153,8 +315,12 @@ still see the one.</p>
 lines, coloured by type, using NGL’s own live contact detection — the same
 feature the standard NGL web application offers. The colours match the 2D
 interaction diagram, so a contact is the same colour in both.</p>
+<p>Highlighted residues are drawn in the preset’s <strong>Highlighted residue style</strong>
+(licorice unless the preset says otherwise), and marked ligands in its <strong>Marked
+ligand style</strong>; see <a href="../../../settings/#the-kinds-of-preset">3D viewer display</a>.</p>
 <p><strong>Show only highlighted residues</strong> hides the rest of the protein and draws only
-the residues arriving on the <code>highlightResidues</code> port, which is how you get
+the residues arriving on the <code>highlightResidues</code> port, in the highlighted
+residue style, which is how you get
 from a whole fold to the binding site. It does nothing until something is wired
 into that port, and the setting says so until then. Note that the ribbon and
 surface overlays follow the <em>region</em> around those residues rather than the

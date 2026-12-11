@@ -151,6 +151,13 @@ counted as <em>out of range</em>. Changing the interaction <em>types</em> is fre
 type is detected in one pass, and the setting only filters what is shown —
 whereas changing the <em>cutoffs</em> re-runs the detection. Both are
 <a href="../../../settings/#presets">presets</a>, shared with the diagram and the 3D viewer.</p>
+<p><strong>What it reports:</strong> the ligands you select in the map are its selection. Its
+<code>residues</code> output, for a 3D viewer’s <code>highlightResidues</code>, is every residue
+contacted by <strong>any row the map is showing</strong> (after its filter, the cap and any
+header filters, and counting only the interaction types shown), whatever is
+selected. So with four of eighteen rows selected, the viewer highlights the
+residues of all eighteen. Residue columns dropped by the minimum ligand count
+still count: the threshold thins the grid, not what is reported.</p>
 <h2 id="ligandinteractiondiagram">LigandInteractionDiagram</h2>
 <p>The same detected interactions — the same <a href="https://nglviewer.org/">NGL</a> engine,
 the same cutoffs — drawn as a flat diagram: the ligand as a 2D structure,

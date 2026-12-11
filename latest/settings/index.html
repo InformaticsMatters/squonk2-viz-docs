@@ -254,10 +254,22 @@ tell which preset a row is asking for.</p>
 backbone H-bond, weak H-bond, water H-bond, hydrophobic, π-stacking, cation-π,
 ionic, halogen bond and metal coordination. Changing them costs nothing: every
 type is detected in one pass, and this preset only filters what is shown.</p>
-<p><strong>3D viewer display.</strong> Six settings: ligand style, ligand colouring, how far
-unmarked ligands recede, protein style, which of cartoon / ribbon / surface are
-overlaid on the protein, and protein colouring. A 3D viewer takes these values
-<em>only</em> from its preset; the viewer itself has no settings for them.</p>
+<p><strong>3D viewer display.</strong> How a 3D viewer draws its ligands and protein:</p>
+<ul>
+<li>ligand style and colouring, and how far unmarked ligands recede;</li>
+<li><strong>Marked ligand style</strong> and <strong>colour</strong>: how a marked ligand is drawn while
+something is wired to the viewer’s marking. For example, the ligands as lines
+and the marked one as ball and stick. Left at <em>default</em>, a marked ligand is
+drawn like the others, and marking only fades the rest;</li>
+<li>protein style, which of cartoon / ribbon / surface are overlaid on the
+protein, and protein colouring;</li>
+<li><strong>Highlighted residue style</strong> and <strong>colour</strong>: how the residues arriving on
+the viewer’s highlight input are drawn. The protein style leaves those
+residues out, and the cartoon runs through them unchanged. Left at
+<em>default</em>, they are drawn as licorice in element colours.</li>
+</ul>
+<p>A 3D viewer takes these values <em>only</em> from its preset; the viewer itself has no
+settings for them.</p>
 <h3 id="making-your-own">Making your own</h3>
 <p>Each kind starts with one preset, <strong>Default</strong>. It is read-only, cannot be
 deleted, and holds the built-in values. To make one of your own:</p>
