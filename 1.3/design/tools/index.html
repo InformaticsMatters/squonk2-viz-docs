@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-5rj2dcfa"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Tools | Squonk Viz</title><link rel="canonical" href="https://informaticsmatters.github.io/squonk2-viz-docs/1.3/design/tools/"/><link rel="sitemap" href="/squonk2-viz-docs/1.3/sitemap-index.xml"/><link rel="shortcut icon" href="/squonk2-viz-docs/1.3/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.42.11"/><meta property="og:title" content="Tools"/><meta property="og:type" content="article"/><meta property="og:url" content="https://informaticsmatters.github.io/squonk2-viz-docs/1.3/design/tools/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Tool nodes, which make new structure files and datasets from existing ones — the Protein Copy Splitter, the Protein Aligner, the Ligand Extractor and Find sites."/><meta property="og:site_name" content="Squonk Viz"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Tool nodes, which make new structure files and datasets from existing ones — the Protein Copy Splitter, the Protein Aligner, the Ligand Extractor and Find sites."/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/squonk2-viz-docs/1.3/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/squonk2-viz-docs/1.3/_astro/common.BkW4RRFT.css"><script type="module" src="/squonk2-viz-docs/1.3/_astro/page.DAczVPFL.js"></script></head><body class="astro-5rj2dcfa"><a class="sl-skip-link astro-oogqysr4" href="#_top">Skip to content</a><div class="page sl-flex astro-o327xfcn"><header class="header astro-o327xfcn"><div class="header astro-hqgrgos4"><div class="title-wrapper sl-flex astro-hqgrgos4"><a href="/squonk2-viz-docs/1.3/" class="site-title sl-flex astro-e5tj7omh"><span class="astro-e5tj7omh" translate="no">Squonk Viz</span></a></div><div class="sl-flex print:hidden astro-hqgrgos4"><site-search class="astro-hqgrgos4 astro-cnu7cipc" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-cnu7cipc"><svg aria-hidden="true" class="astro-cnu7cipc astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-cnu7cipc" aria-hidden="true">Search</span><kbd class="sl-hidden md:sl-flex astro-cnu7cipc" style="display: none"><kbd class="astro-cnu7cipc">Ctrl</kbd><kbd class="astro-cnu7cipc">K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" class="astro-cnu7cipc"><div class="dialog-frame sl-flex astro-cnu7cipc"><button data-close-modal class="sl-flex md:sl-hidden astro-cnu7cipc">Cancel</button><div class="search-container astro-cnu7cipc"><div id="starlight__search" class="astro-cnu7cipc"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/squonk2-viz-docs/1.3/_astro/Search.astro_astro_type_script_index_0_lang.DaIiHldE.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group astro-hqgrgos4"><div class="sl-flex social-icons astro-hqgrgos4"></div><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-wrvmyhor"><span class="sr-only astro-wrvmyhor">Select theme</span><svg aria-hidden="true" class="icon label-icon astro-wrvmyhor astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-wrvmyhor"><option value="dark" class="astro-wrvmyhor">Dark</option><option value="light" class="astro-wrvmyhor">Light</option><option value="auto" selected class="astro-wrvmyhor">Auto</option></select><svg aria-hidden="true" class="icon caret astro-wrvmyhor astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){StarlightThemeProvider.updatePickers(t),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden astro-o327xfcn" aria-label="Main"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-qen6znsx"><svg aria-hidden="true" class="open-menu astro-qen6znsx astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-qen6znsx astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-qen6znsx">Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><script type="module">var e=class extends HTMLElement{connectedCallback(){let e=this.querySelector(`select`),t=this.dataset.root,n=this.dataset.current;e&&t&&n&&(e.addEventListener(`change`,e=>{let r=e.currentTarget;r instanceof HTMLSelectElement&&this.#t(t,n,r.value)}),this.#e(e,`${t}versions.json`,n))}async#e(e,t,n){let r;try{let e=await fetch(t);if(!e.ok)return;r=(await e.json()).versions??[]}catch{return}r.length<2||e.replaceChildren(...r.map(({id:e,title:t})=>new Option(t??e,e,e===n,e===n)))}async#t(e,t,n){if(n===t)return;let r=`${e}${t}`,{pathname:i}=window.location,a=`${e}${n}${i.startsWith(r)&&i.slice(r.length)||`/`}`,o=`${e}${n}/`;if(a===o)window.location.assign(o);else try{let e=await fetch(a,{method:`HEAD`});window.location.assign(e.ok?a:o)}catch{window.location.assign(o)}}};customElements.define(`starlight-version-select`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-o327xfcn"><div class="sidebar-content sl-flex astro-o327xfcn"><div class="version-select astro-wv7whodv"><starlight-version-select data-root="/squonk2-viz-docs/" data-current="1.3"><label style="--sl-select-width: 11em" class="astro-wrvmyhor"><span class="sr-only astro-wrvmyhor">Select documentation version</span><svg aria-hidden="true" class="icon label-icon astro-wrvmyhor astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 6.06a3 3 0 0 0-1.15 5.77A2 2 0 0 1 14 13.06h-4a4 4 0 0 0-2 .56V7.88a3 3 0 1 0-2 0v8.36a3 3 0 1 0 2.16.05A2 2 0 0 1 10 15.06h4a4 4 0 0 0 3.91-3.16A3 3 0 0 0 17 6.06m-10-2a1 1 0 1 1-1 1 1 1 0 0 1 1-1m0 16a1 1 0 1 1 1-1 1 1 0 0 1-1 1m10-10a1 1 0 1 1 1-1 1 1 0 0 1-1 1"/></svg><select autocomplete="off" class="astro-wrvmyhor"><option value="1.3" selected class="astro-wrvmyhor">1.3</option></select><svg aria-hidden="true" class="icon caret astro-wrvmyhor astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-version-select></div><sl-sidebar-state-persist data-hash="1wtmrek" class="astro-ovqxpny4"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-lxmtwjyt"><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/" class="large astro-lxmtwjyt"><span class="astro-lxmtwjyt">Home</span></a></li><li class="astro-lxmtwjyt"><details open class="astro-lxmtwjyt"><summary class="astro-lxmtwjyt"><span class="group-label astro-lxmtwjyt"><span class="large astro-lxmtwjyt">Getting started</span></span><svg aria-hidden="true" class="caret astro-lxmtwjyt astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-lxmtwjyt"><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/getting-started/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Launching Squonk Viz</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/getting-started/first-visualisation/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Your first visualisation</span></a></li></ul></details></li><li class="astro-lxmtwjyt"><details open class="astro-lxmtwjyt"><summary class="astro-lxmtwjyt"><span class="group-label astro-lxmtwjyt"><span class="large astro-lxmtwjyt">Data</span></span><svg aria-hidden="true" class="caret astro-lxmtwjyt astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-lxmtwjyt"><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/data/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">The Data tab</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/data/importing/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Importing data</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/data/filtering/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Filtering rows</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/data/fields/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Fields</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/data/molecules/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Molecules</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/data/joining/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Joining datasets</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/data/linked-datasets/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Linked datasets</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/data/storage/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Storage</span></a></li><li class="astro-lxmtwjyt"><details class="astro-lxmtwjyt"><summary class="astro-lxmtwjyt"><span class="group-label astro-lxmtwjyt"><span class="large astro-lxmtwjyt">How it works</span></span><svg aria-hidden="true" class="caret astro-lxmtwjyt astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-lxmtwjyt"><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/data/how-it-works/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Overview</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/data/how-it-works/why-a-database/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Why a database</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/data/how-it-works/postgres-and-rdkit/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Why PostgreSQL and RDKit</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/data/how-it-works/molecules/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">How molecules are stored</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/data/how-it-works/joins/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">How a join works</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/data/how-it-works/charts/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">How charts get their data</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/data/how-it-works/performance/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Performance</span></a></li></ul></details></li></ul></details></li><li class="astro-lxmtwjyt"><details open class="astro-lxmtwjyt"><summary class="astro-lxmtwjyt"><span class="group-label astro-lxmtwjyt"><span class="large astro-lxmtwjyt">Design</span></span><svg aria-hidden="true" class="caret astro-lxmtwjyt astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul class="astro-lxmtwjyt"><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">The Design tab</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/components/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Components</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/data-nodes/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Data nodes</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/tools/" aria-current="page" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Tools</span></a></li><li class="astro-lxmtwjyt"><details open class="astro-lxmtwjyt"><summary class="astro-lxmtwjyt"><span class="group-label astro-lxmtwjyt"><span class="large astro-lxmtwjyt">Chart components</span></span><svg aria-hidden="true" class="caret astro-lxmtwjyt astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul class="astro-lxmtwjyt"><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/charts/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Overview</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/charts/scatter-plot/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">ScatterPlot</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/charts/facet-scatter-plot/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">FacetScatterPlot</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/charts/multi-field-scatter-plot/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">MultiFieldScatterPlot</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/charts/integer-scatter-plot/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">IntegerScatterPlot</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/charts/histogram/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Histogram</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/charts/parallel-coords/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">ParallelCoords</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/charts/binned-box-plot/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">BinnedBoxPlot</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/charts/hexbin-plot/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">HexbinPlot</span></a></li></ul></details></li><li class="astro-lxmtwjyt"><details open class="astro-lxmtwjyt"><summary class="astro-lxmtwjyt"><span class="group-label astro-lxmtwjyt"><span class="large astro-lxmtwjyt">Molecular components</span></span><svg aria-hidden="true" class="caret astro-lxmtwjyt astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul class="astro-lxmtwjyt"><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/molecular/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Overview</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/molecular/grids-and-forms/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Molecule grids and forms</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/molecular/sketcher-and-series/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Sketcher, R-groups and mutation shells</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/molecular/3d-viewer/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">3D viewer</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/molecular/ligand-interactions/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Ligand interactions</span></a></li></ul></details></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/design/wiring-patterns/" class="astro-lxmtwjyt"><span class="astro-lxmtwjyt">Wiring patterns</span></a></li></ul></details></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/views/" class="large astro-lxmtwjyt"><span class="astro-lxmtwjyt">Views</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/settings/" class="large astro-lxmtwjyt"><span class="astro-lxmtwjyt">Settings and presets</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/saving-and-sharing/" class="large astro-lxmtwjyt"><span class="astro-lxmtwjyt">Saving and sharing</span></a></li><li class="astro-lxmtwjyt"><a href="/squonk2-viz-docs/1.3/reference/" class="large astro-lxmtwjyt"><span class="astro-lxmtwjyt">Reference</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-ascwomay"><div class="social-icons astro-ascwomay"></div><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-wrvmyhor"><span class="sr-only astro-wrvmyhor">Select theme</span><svg aria-hidden="true" class="icon label-icon astro-wrvmyhor astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-wrvmyhor"><option value="dark" class="astro-wrvmyhor">Dark</option><option value="light" class="astro-wrvmyhor">Light</option><option value="auto" selected class="astro-wrvmyhor">Auto</option></select><svg aria-hidden="true" class="icon caret astro-wrvmyhor astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame astro-o327xfcn"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-kvw4ib5u"><aside class="right-sidebar-container print:hidden astro-kvw4ib5u"><div class="right-sidebar astro-kvw4ib5u"><div class="lg:sl-hidden astro-tbywynt7"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-upag7qoe"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-upag7qoe"><details id="starlight__mobile-toc" class="astro-upag7qoe"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-upag7qoe"><span class="toggle sl-flex astro-upag7qoe">On this page<svg aria-hidden="true" class="caret astro-upag7qoe astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-upag7qoe"></span></summary><div class="dropdown astro-upag7qoe"><ul class="isMobile astro-tqdcdzhi" style="--depth: 0;"><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#_top" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">Overview</span></a></li><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#how-a-tool-runs" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">How a tool runs</span></a></li><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#protein-copy-splitter" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">Protein Copy Splitter</span></a><ul class="isMobile astro-tqdcdzhi" style="--depth: 1;"><li style="--depth: 1;" class="astro-tqdcdzhi"><a href="#choosing-a-strategy" style="--depth: 1;" class="astro-tqdcdzhi"><span style="--depth: 1;" class="astro-tqdcdzhi">Choosing a strategy</span></a></li><li style="--depth: 1;" class="astro-tqdcdzhi"><a href="#what-comes-out" style="--depth: 1;" class="astro-tqdcdzhi"><span style="--depth: 1;" class="astro-tqdcdzhi">What comes out</span></a></li><li style="--depth: 1;" class="astro-tqdcdzhi"><a href="#what-it-leaves-whole" style="--depth: 1;" class="astro-tqdcdzhi"><span style="--depth: 1;" class="astro-tqdcdzhi">What it leaves whole</span></a></li></ul></li><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#protein-aligner" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">Protein Aligner</span></a></li><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#ligand-extractor" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">Ligand Extractor</span></a><ul class="isMobile astro-tqdcdzhi" style="--depth: 1;"><li style="--depth: 1;" class="astro-tqdcdzhi"><a href="#the-ligands-dataset" style="--depth: 1;" class="astro-tqdcdzhi"><span style="--depth: 1;" class="astro-tqdcdzhi">The Ligands dataset</span></a></li><li style="--depth: 1;" class="astro-tqdcdzhi"><a href="#where-the-bond-orders-come-from" style="--depth: 1;" class="astro-tqdcdzhi"><span style="--depth: 1;" class="astro-tqdcdzhi">Where the bond orders come from</span></a></li><li style="--depth: 1;" class="astro-tqdcdzhi"><a href="#giving-the-extractor-the-real-chemistry" style="--depth: 1;" class="astro-tqdcdzhi"><span style="--depth: 1;" class="astro-tqdcdzhi">Giving the extractor the real chemistry</span></a></li></ul></li><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#find-sites" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">Find sites</span></a></li><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#putting-them-together-a-fragment-screen" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">Putting them together: a fragment screen</span></a></li><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#what-tools-cannot-do-yet" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">What tools cannot do yet</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/squonk2-viz-docs/1.3/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-tbywynt7"><div class="sl-container astro-tbywynt7"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-tqdcdzhi" style="--depth: 0;"><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#_top" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">Overview</span></a></li><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#how-a-tool-runs" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">How a tool runs</span></a></li><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#protein-copy-splitter" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">Protein Copy Splitter</span></a><ul class="astro-tqdcdzhi" style="--depth: 1;"><li style="--depth: 1;" class="astro-tqdcdzhi"><a href="#choosing-a-strategy" style="--depth: 1;" class="astro-tqdcdzhi"><span style="--depth: 1;" class="astro-tqdcdzhi">Choosing a strategy</span></a></li><li style="--depth: 1;" class="astro-tqdcdzhi"><a href="#what-comes-out" style="--depth: 1;" class="astro-tqdcdzhi"><span style="--depth: 1;" class="astro-tqdcdzhi">What comes out</span></a></li><li style="--depth: 1;" class="astro-tqdcdzhi"><a href="#what-it-leaves-whole" style="--depth: 1;" class="astro-tqdcdzhi"><span style="--depth: 1;" class="astro-tqdcdzhi">What it leaves whole</span></a></li></ul></li><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#protein-aligner" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">Protein Aligner</span></a></li><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#ligand-extractor" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">Ligand Extractor</span></a><ul class="astro-tqdcdzhi" style="--depth: 1;"><li style="--depth: 1;" class="astro-tqdcdzhi"><a href="#the-ligands-dataset" style="--depth: 1;" class="astro-tqdcdzhi"><span style="--depth: 1;" class="astro-tqdcdzhi">The Ligands dataset</span></a></li><li style="--depth: 1;" class="astro-tqdcdzhi"><a href="#where-the-bond-orders-come-from" style="--depth: 1;" class="astro-tqdcdzhi"><span style="--depth: 1;" class="astro-tqdcdzhi">Where the bond orders come from</span></a></li><li style="--depth: 1;" class="astro-tqdcdzhi"><a href="#giving-the-extractor-the-real-chemistry" style="--depth: 1;" class="astro-tqdcdzhi"><span style="--depth: 1;" class="astro-tqdcdzhi">Giving the extractor the real chemistry</span></a></li></ul></li><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#find-sites" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">Find sites</span></a></li><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#putting-them-together-a-fragment-screen" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">Putting them together: a fragment screen</span></a></li><li style="--depth: 0;" class="astro-tqdcdzhi"><a href="#what-tools-cannot-do-yet" style="--depth: 0;" class="astro-tqdcdzhi"><span style="--depth: 0;" class="astro-tqdcdzhi">What tools cannot do yet</span></a></li></ul></nav></starlight-toc><script type="module" src="/squonk2-viz-docs/1.3/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane astro-kvw4ib5u"><main data-pagefind-body class="astro-5rj2dcfa" lang="en" dir="ltr"><div class="content-panel astro-i77pzfqk"><div class="sl-container astro-i77pzfqk"><h1 id="_top" class="astro-tqveg7rd">Tools</h1></div></div><div class="content-panel astro-i77pzfqk"><div class="sl-container astro-i77pzfqk"><div class="sl-markdown-content"><p>Tool nodes have <strong>orange</strong> title bars. A tool is a <em>step</em>: it takes structure
+files in, does some work, and hands new files, or a new dataset, on to the nodes
+downstream. They are the way to prepare a set of structures before you look at
+them — for example, to put the structures of a fragment screen into one
+coordinate frame and pull out every ligand, with no software outside the
+application.</p>
+<p>Add one from the <strong>+ Tools</strong> menu in the Design tab’s toolbar.</p>
+<p><img alt="The Design tab with a FileSelector feeding a Protein Aligner, which feeds a Ligand Extractor; the extractor’s Ligands output goes to a 3D viewer and a scatter plot, and a second FileSelector of ligand definitions feeds the extractor’s Definitions input." loading="lazy" decoding="async" width="1240" height="594" src="/squonk2-viz-docs/1.3/_astro/tools-pipeline.B722sCBC_Z2a4SJ9.webp"></p>
+<h2 id="how-a-tool-runs">How a tool runs</h2>
+<p>A tool runs by itself, as soon as everything it needs is connected, and again
+whenever its inputs or its settings change. There is no Run button. Each tool
+node shows what it is doing:</p>
+<ul>
+<li><strong>Waiting for input</strong> until something is connected, or while an upstream tool
+is still running.</li>
+<li><strong>Running…</strong> while it works.</li>
+<li><strong>Choose a strategy to continue</strong> when what you gave it can be treated in more
+than one way (the Protein Copy Splitter does this). Pick one of the options on the
+node. Until you do, everything downstream waits, and a chart it feeds tells you
+which tool to go to.</li>
+<li>A one-line <strong>summary</strong> when it is done (<em>3 aligned, median Cα RMSD 0.24 Å</em>).</li>
+<li><strong>Notes</strong> underneath, one line each, for anything it left out or could not
+use, and why. A tool never silently drops a file: if a structure is missing
+from the result, its name is in the notes.</li>
+<li>The error, in red, if it failed.</li>
+</ul>
+<p>Tools can feed tools. Connect the output of one to the input of the next and the
+second waits for the first.</p>
+<p><strong>A tool’s results are not saved with the visualisation.</strong> Only which tool it is
+and its settings, including a strategy you chose, are saved. They are worked out again when you open it.</p>
+<p>Like every other node, a tool’s ports are the circles on its left (inputs) and
+the squares on its right (outputs), named for what they carry. A tool’s file
+ports are blue, like a FileSelector’s: a connection joins ports of one kind.</p>
+<h2 id="protein-copy-splitter">Protein Copy Splitter</h2>
+<p>A crystal structure often holds the same protein more than once. The Protein Copy
+Splitter makes a separate file of each copy, with its own ligands, so that you can
+line the copies up and compare their binding sites.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Input</strong></td>
+<td><strong>Proteins</strong> — the structures, from a FileSelector or another tool</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td><strong>Proteins</strong> — the copies, and any structure that was left whole</td>
+</tr>
+</tbody>
+</table>
+<p>It has no settings. It reads the structures, tells you what it found, and offers
+the ways of splitting them that make sense. If there is only one, it goes ahead.</p>
+<h3 id="choosing-a-strategy">Choosing a strategy</h3>
+<p>Two copies in a file can be two separate molecules that happen to be in the same
+crystal, or two halves of one working protein. Splitting the first is harmless.
+Splitting the second can cut a binding site in two. Many files record which it is,
+and the tool goes by that. When the file does not settle it, you choose:</p>
+<table>
+<thead>
+<tr>
+<th>What the file holds</th>
+<th>What you are offered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One copy</td>
+<td><strong>Nothing to split</strong></td>
+</tr>
+<tr>
+<td>Two copies recorded as separate molecules</td>
+<td><strong>Split into 2 copies</strong></td>
+</tr>
+<tr>
+<td>Two pairs of different proteins, recorded as pairs</td>
+<td><strong>Split into 2 A+B pairs</strong></td>
+</tr>
+<tr>
+<td>Two copies recorded as one molecule, such as HIV protease</td>
+<td><strong>Keep the dimer together</strong> or <strong>Split into 2 chains</strong></td>
+</tr>
+<tr>
+<td>Four copies recorded as two dimers</td>
+<td><strong>Split into 2 dimers</strong> or <strong>Split into 4 chains</strong></td>
+</tr>
+<tr>
+<td>Two copies, and nothing recorded</td>
+<td><strong>Keep whole</strong> or <strong>Split into 2 copies</strong></td>
+</tr>
+<tr>
+<td>A mixture of these</td>
+<td><strong>Split only where the file says so</strong> or <strong>Split every copy</strong></td>
+</tr>
+</tbody>
+</table>
+<p>An option marked <strong>(suggested)</strong> is the one the evidence favours. An option that
+would cut a binding site says so, in orange. You can change your choice at any
+time.</p>
+<p>There is one choice for all the structures wired in. Each option says how many of
+them it splits. If you need to treat some differently, give them a FileSelector
+and a Protein Copy Splitter of their own.</p>
+<h3 id="what-comes-out">What comes out</h3>
+<ul>
+<li><strong>Names.</strong> Each file is named for the chain it holds: <code>4kbn.pdb</code> gives
+<code>4kbn_A.pdb</code> and <code>4kbn_B.pdb</code>.</li>
+<li><strong>Chain letters.</strong> Inside the files every copy uses the <em>first</em> copy’s chain
+letters, so chain B of <code>4kbn.pdb</code> is chain A in <code>4kbn_B.pdb</code>. The Protein Aligner
+needs this to match them.</li>
+<li><strong>Ligands</strong> go with the copy they are bound to. One that touches two copies is
+put in both, with a note. Ions, additives and water go to the nearest copy. If
+one takes on a new chain letter and its number is already used there, it gets a
+new number.</li>
+<li><strong>Header information about chains is left out</strong>, such as the list of residues
+missing from the model, so the 3D viewer’s sequence panel does not show those
+for a split structure.</li>
+</ul>
+<h3 id="what-it-leaves-whole">What it leaves whole</h3>
+<p>These are passed on unchanged, with a note on the node:</p>
+<ul>
+<li>structures containing DNA or RNA</li>
+<li>files with several models, such as NMR structures</li>
+<li>more than eight copies</li>
+<li>different proteins in unequal numbers, or in pairs the file does not record</li>
+</ul>
+<p>It works only with what is in the file: it does not build a dimer whose second
+half has to be generated from the crystal’s symmetry.</p>
+<h2 id="protein-aligner">Protein Aligner</h2>
+<p>Superposes structures of the same protein on one another, so that they all lie in
+one coordinate frame. Everything drawn downstream — in the 3D viewer, or taken
+out by a Ligand Extractor — is then in that common frame, and a fragment screen’s
+ligands appear in their true positions relative to one protein.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Input</strong></td>
+<td><strong>Proteins</strong> — the structures, from a FileSelector or another tool</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td><strong>Proteins</strong> — the structures with their coordinates moved into the common frame</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Outlier cut-off (Å)</strong></td>
+<td>A residue further than this from its match is left out of the fit, so a flexible loop does not pull the rest of the structure out of register. Default 2</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td><strong>All structures</strong>, or <strong>Reference only</strong>: just the one structure that best represents the set</td>
+</tr>
+</tbody>
+</table>
+<p>There is no reference structure to choose. Each structure is fitted on the
+average of the set, using the Cα atoms, and the matching is by chain, residue
+number and residue name — which is why the structures need to be of the <strong>same
+protein</strong>, as in a fragment screen or a series of crystal structures. The
+summary gives the median Cα RMSD of the fits.</p>
+<p>Structures may be PDB or mmCIF files, and a set may mix them: each comes out in the
+format it went in. A structure is left out, with a note, if it has fewer than ten
+residues with a Cα, or shares too few residues with the others to be fitted.</p>
+<h2 id="ligand-extractor">Ligand Extractor</h2>
+<p>Takes the ligands out of structure files (PDB or mmCIF) into a <strong>dataset</strong>, one row per ligand,
+and passes the structures on. Because the ligands come out in the coordinates of
+the files they were taken from, putting a Protein Aligner in front of it gives
+you every ligand of a screen in one frame.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inputs</strong></td>
+<td><strong>Proteins</strong> — the structures to take ligands from. <strong>Definitions</strong> — optional files that give the ligands’ bond orders (see below)</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><strong>Ligands</strong> — the dataset. <strong>Proteins</strong> — the structures, with the ligands taken out of them unless you say otherwise</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ligand names</strong></td>
+<td>The residue names to take, separated by commas (for example <code>LIG, 25U</code>). Left empty, it takes every non-water group that is not a common crystallisation additive and has more than one heavy atom, so single-atom ions are left alone</td>
+</tr>
+<tr>
+<td><strong>Bond orders</strong></td>
+<td>What to do for a ligand whose bond orders nothing gave: <strong>Guessed</strong> (the default), or <strong>All single</strong></td>
+</tr>
+<tr>
+<td><strong>Protein output</strong></td>
+<td><strong>Ligands removed</strong> (the default), <strong>Ligands kept</strong>, or <strong>Reference only</strong> (see below)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why the proteins come out with the ligands removed.</strong> If you draw the ligands
+from the dataset <em>and</em> the proteins still contained them, each ligand would be
+drawn twice. Keep the ligands in only if you want the viewer to show the
+structures as they came, and are not drawing the dataset’s ligands.</p>
+<p><strong>One protein for many ligands.</strong> After aligning a fragment screen, drawing
+every structure puts them all on top of each other. <strong>Reference only</strong> passes on
+one structure, without its ligands, and names it on the node: of the half that
+agree best with the rest, the one with the most residues. The dataset still holds every ligand, and a 3D viewer draws them all
+against that one protein. The structures must be aligned first. Interaction lines
+and charts then measure each ligand against the reference, not against its own
+crystal structure, so check a particular contact with the structures passed on in
+full. For both at once, use two extractors.</p>
+<h3 id="the-ligands-dataset">The Ligands dataset</h3>
+<p>Wire the <strong>Ligands</strong> output to the <code>dataset</code> input of any chart, exactly as you
+would a Dataset node. The fields are:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>molecule</code></td>
+<td>The ligand, as a structure, in its 3D position. Hydrogens are not included</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>The structure’s name; with several ligands in one structure, each also names its residue (<code>x0041:LIGA1201</code>)</td>
+</tr>
+<tr>
+<td><code>structure</code></td>
+<td>The name of the structure file the ligand came from</td>
+</tr>
+<tr>
+<td><code>resname</code>, <code>chain</code>, <code>resno</code></td>
+<td>The ligand’s residue name, chain and number</td>
+</tr>
+<tr>
+<td><code>heavyAtoms</code></td>
+<td>The number of non-hydrogen atoms</td>
+</tr>
+<tr>
+<td><code>x</code>, <code>y</code>, <code>z</code></td>
+<td>The ligand’s centre, so a scatter plot of <code>x</code> against <code>y</code> is a map of where the ligands sit</td>
+</tr>
+<tr>
+<td><code>bondSource</code></td>
+<td>Where its bond orders came from (see below)</td>
+</tr>
+</tbody>
+</table>
+<p>Because these are ordinary fields, everything else works as it does for any
+dataset: colour a scatter plot by <code>structure</code>, select a cluster of ligands by
+position and wire the selection into the 3D viewer’s filter.</p>
+<p>The chart fields are empty until the tool has run, so wire the tool, then pick
+fields.</p>
+<h3 id="where-the-bond-orders-come-from">Where the bond orders come from</h3>
+<p>A crystal structure records where the atoms are, not how they are bonded. The
+extractor works out the bonds from the best source it has, and says which in the
+<code>bondSource</code> field of every ligand, so you can tell the known from the guessed —
+a chart coloured or filtered by <code>bondSource</code> separates them.</p>
+<table>
+<thead>
+<tr>
+<th><code>bondSource</code></th>
+<th>The bonds came from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cif</code></td>
+<td>A ligand dictionary on the <strong>Definitions</strong> input</td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>A molfile, SDF or SMILES on the <strong>Definitions</strong> input</td>
+</tr>
+<tr>
+<td><code>conect</code></td>
+<td>The structure file’s own <code>CONECT</code> records, which list a bonded pair twice for a double bond</td>
+</tr>
+<tr>
+<td><code>conect-guessed</code></td>
+<td>Connectivity from <code>CONECT</code>; the orders <strong>guessed</strong> from the geometry</td>
+</tr>
+<tr>
+<td><code>distance-guessed</code></td>
+<td>Connectivity from the distances between atoms; the orders <strong>guessed</strong></td>
+</tr>
+<tr>
+<td><code>conect-connectivity</code>, <code>distance</code></td>
+<td>The same, but with <strong>All single</strong> chosen, so every bond is single</td>
+</tr>
+<tr>
+<td><code>cif-aromatic</code>, <code>template-aromatic</code></td>
+<td>A definition was used, but one of its aromatic rings could not be given alternating double bonds, so those bonds are left aromatic</td>
+</tr>
+</tbody>
+</table>
+<p>The sources are tried in that order: a definition that fits wins, then <code>CONECT</code>
+records that give orders, then the guess. An mmCIF structure has no <code>CONECT</code> records, so unless a definition is
+given its bonds come from the distances between atoms (<code>distance-guessed</code>).</p>
+<p><strong>Guessed orders</strong> are read from the bond lengths and from how flat the rings and
+groups are. They are usually right for small, flat, aromatic ligands such as
+fragments, and less reliable for charged or unusual groups, and for structures
+at low resolution. Treat them as a good first look, and give the extractor
+definitions when the bonding matters. <strong>All single</strong> switches the guess off.</p>
+<h3 id="giving-the-extractor-the-real-chemistry">Giving the extractor the real chemistry</h3>
+<p>Connect a FileSelector holding ligand definitions to the <strong>Definitions</strong> input.
+It accepts any mix of:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Pairs with a ligand by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ligand dictionary</strong> (<code>.cif</code>, as written by GRADE, ACEDRG or the PDB’s chemical component dictionary)</td>
+<td>A file named for the structure (<code>x0041.cif</code> for <code>x0041.pdb</code>), or a block named for the ligand’s residue name. Matched atom by atom, by name</td>
+</tr>
+<tr>
+<td><strong>Molfile</strong> (<code>.mol</code>, V2000 or V3000)</td>
+<td>A file named for the structure, or the name in its title</td>
+</tr>
+<tr>
+<td><strong>SDF</strong> (<code>.sdf</code>, V2000 or V3000 records, mixed if you like)</td>
+<td>The name in each record’s title</td>
+</tr>
+<tr>
+<td><strong>SMILES</strong> (<code>.smi</code>)</td>
+<td>The name after each SMILES, one per line. <code>SMILES name</code>; a <code>smiles name</code> header line is allowed</td>
+</tr>
+</tbody>
+</table>
+<p>Files are paired by name whatever folders they are in, so definitions can be
+kept apart from the structures. A dictionary from a file named for something else
+is used only if every dictionary for that residue name says the same; where they
+differ, none is used and a note says so.</p>
+<p>A name can be the structure’s name, the ligand’s residue name, or the ligand’s
+own row name (<code>x0041:LIGA1201</code>, for one of two ligands in a structure), whichever
+you want to match; capitals do not matter. Molfiles and SMILES hold no atom names,
+so the extractor lines the ligand up with the definition by its shape — which
+elements are bonded to which — and takes over the bond orders and charges. A
+ligand with a dictionary uses that in preference to a template.</p>
+<p>When a definition does not fit its ligand — different atoms, or a different
+molecule — the ligand falls back to <code>CONECT</code> or the guess, and a note on the node
+says which ligand and why. A definition file that holds nothing the tool can
+read is noted too.</p>
+<blockquote>
+<p><strong>Use a separate FileSelector for the definitions.</strong> If one FileSelector holds
+both the structures and the definitions and feeds the Protein Aligner, the
+aligner will treat the definitions as structures and leave them out with a note.</p>
+</blockquote>
+<h2 id="find-sites">Find sites</h2>
+<p>Groups ligands into <strong>binding sites</strong> by how close their centres are, and adds a
+<code>site</code> field to the dataset.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inputs</strong></td>
+<td><strong>Ligands</strong> — a tool’s dataset, such as a Ligand Extractor’s. <strong>Ligand files</strong> — or SDF or MOL files of 3D ligands, from a FileSelector. Wire one of the two, not both</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td><strong>Ligands</strong> — the dataset, with <code>site</code> and <code>siteNo</code> added</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Linkage</strong></td>
+<td>How far apart two sites are judged to be: by their nearest pair of ligands (<strong>Single</strong>), by the mean over all pairs (<strong>Average</strong>, the default) or by their furthest pair (<strong>Complete</strong>)</td>
+</tr>
+<tr>
+<td><strong>Cut-off (Å)</strong></td>
+<td>Sites closer than this are merged. The default is 6 Å</td>
+</tr>
+</tbody>
+</table>
+<p>Sites are labelled <code>S01</code>, <code>S02</code>, … from the largest down. <strong>Changing a setting, or
+the ligands, can change which label a site has.</strong> The number of sites depends
+a good deal on both settings, so try others and check the result in a 3D viewer.</p>
+<p><strong>The ligands must already be in one coordinate frame</strong>, and the tool cannot tell
+whether they are. Ligands from a Ligand Extractor after a Protein Aligner are, as
+are docked poses against one receptor. A ligand with no 3D coordinates (a 2D
+drawing) is kept, with no site, and a note on the node says how many.</p>
+<p>From ligand files, each molecule is a row, with the file’s own SD fields and
+<code>molecule</code>, <code>name</code>, <code>file</code>, the centre <code>x</code>, <code>y</code>, <code>z</code>, <code>site</code> and <code>siteNo</code>.</p>
+<p>Each ligand also gets <code>siteNo</code>, the site’s number (<code>1</code> for <code>S01</code>), for the
+charts that take only numbers: a histogram of <code>siteNo</code> shows how many ligands
+each site has, and selecting its bars picks out those sites. In the histogram’s
+settings, set the bin start to <code>0.5</code> and the bin width to <code>1</code> for one bar per
+site; the automatic bins group several sites together.</p>
+<p><code>site</code> is an ordinary field: colour a scatter plot by it, or select one site’s
+ligands and wire the selection into a 3D viewer’s filter. Colours repeat when
+there are more than ten sites.</p>
+<h2 id="putting-them-together-a-fragment-screen">Putting them together: a fragment screen</h2>
+<blockquote>
+<p>Align a set of structures, take out their ligands, and look at them.</p>
+</blockquote>
+<ol>
+<li>Add a <strong>FileSelector</strong> and add the structures to it. If they hold several copies
+of the protein, put a <strong>Protein Copy Splitter</strong> between it and the next step.</li>
+<li>Add a <strong>Protein Aligner</strong> from <strong>+ Tools</strong> and connect the FileSelector’s
+<strong>Files</strong> output to its <strong>Proteins</strong> input.</li>
+<li>Add a <strong>Ligand Extractor</strong> and connect the aligner’s <strong>Proteins</strong> output to its
+<strong>Proteins</strong> input.</li>
+<li>Optionally add a second <strong>FileSelector</strong> with the ligands’ CIF, molfile or
+SMILES files and connect it to the extractor’s <strong>Definitions</strong> input.</li>
+<li>Add a <strong>MoleculeViewer3D</strong>. Connect the extractor’s <strong>Ligands</strong> output to its
+<code>dataset</code> input, set its <strong>Molecule field</strong> to <code>molecule</code>, and connect the
+extractor’s <strong>Proteins</strong> output to its <code>files</code> input.</li>
+<li>Add a <strong>ScatterPlot</strong> if you want a map of the ligands: connect <strong>Ligands</strong> to
+its <code>dataset</code> input and plot <code>x</code> against <code>y</code>.</li>
+<li>Assign the viewer and the plot to a view.</li>
+</ol>
+<p>In the view, the 3D viewer shows the aligned proteins with every ligand in place.
+Select ligands in the scatter plot and wire its <code>selection</code> to the viewer’s
+<code>filter</code> to look at a subset.</p>
+<p>Each ligand belongs to the structure it came from: switching that protein off in
+the viewer’s <strong>Proteins</strong> panel hides its ligand, and the viewer’s interaction
+lines go to a ligand’s own protein only. See
+<a href="../molecular/3d-viewer/">the 3D viewer</a>.</p>
+<p>The interaction charts do the same. Wire the extractor’s <strong>Ligands</strong> and
+<strong>Proteins</strong> outputs into an interaction map or diagram, and each ligand’s
+contacts are found against the structure <em>it</em> came from, not against one protein
+for the lot. The map lines up the residues of all the structures in its columns;
+the diagram needs the structures aligned first (which is what the Protein Aligner
+before the extractor gives you), since it draws every ligand against one shared
+set of residue positions. A ligand whose structure was not wired in is left out
+and counted under <em>Missing</em>, and a structure that could not be loaded is named in
+the status bar. With a single structure wired in, it is the receptor for every
+ligand, as before.</p>
+<p>For a dataset that does not come from the extractor, say which structure each
+ligand belongs to yourself: pick the dataset’s field that holds the structure’s
+file name in the chart node’s <strong>Receptor field</strong>, and wire in the structures’
+files. That choice is followed even with one structure wired in, so a ligand of
+another structure is left out and counted rather than drawn against the wrong
+protein.</p>
+<blockquote>
+<p>A viewer with <strong>no filter connected</strong> loads the dataset’s ligands (up to its
+<strong>Max ligands</strong> limit) straight away. If a filter <em>is</em> connected, it waits until
+the filter has selected something. See <strong>Require filter</strong> under
+<a href="../molecular/3d-viewer/">the 3D viewer’s settings</a>.</p>
+</blockquote>
+<h2 id="what-tools-cannot-do-yet">What tools cannot do yet</h2>
+<ul>
+<li><strong>Only PDB and mmCIF structures</strong> are read. Anything else is left out, with a note.</li>
+<li><strong>The structures must be of the same protein</strong> for the aligner.</li>
+<li>Only <strong>Find sites</strong> can be fed a dataset, and only another tool’s: not a
+Dataset node’s.</li>
+<li>Tools run in your browser, so a very large set of structures takes a while,
+and the node says it is running. In the Data Manager app they run in a
+background thread, so the page stays usable while they do.</li>
+</ul>
+</div><footer class="sl-flex astro-eslx3ufe"><div class="meta sl-flex astro-eslx3ufe"></div><div class="pagination-links print:hidden astro-j43iic5g" dir="ltr"><a href="/squonk2-viz-docs/1.3/design/data-nodes/" rel="prev" class="astro-j43iic5g"><svg aria-hidden="true" class="astro-j43iic5g astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span class="astro-j43iic5g">Previous<br class="astro-j43iic5g"><span class="link-title astro-j43iic5g">Data nodes</span></span></a><a href="/squonk2-viz-docs/1.3/design/charts/" rel="next" class="astro-j43iic5g"><svg aria-hidden="true" class="astro-j43iic5g astro-cojtswzb" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-j43iic5g">Next<br class="astro-j43iic5g"><span class="link-title astro-j43iic5g">Overview</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
